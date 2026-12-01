@@ -58,7 +58,7 @@ FRAMEWORK_IDS = {
     "iso27001": "iso27001_v2022",
     "hipaa": "hipaa_security_rule",
     "gdpr": "gdpr_2016_679",
-    # NIST CSF 2.0, Govern + Identify + Protect so far (74 of 106 subcategories).
+    # NIST CSF 2.0, all six functions (106 of 106 subcategories).
     "nist": "nist_csf_2_0",
 }
 
