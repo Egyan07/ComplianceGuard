@@ -128,7 +128,10 @@ class Settings(BaseSettings):
     smtp_port: int = Field(587)
     smtp_user: Optional[str] = Field(None)
     smtp_password: Optional[str] = Field(None)
-    smtp_from_email: str = Field("noreply@complianceguard.com")
+    # Must be an address on a domain the operator controls and, for hosted SMTP
+    # such as Gmail, the same account SMTP_USER authenticates as. A sender on a
+    # domain we do not own fails SPF, DKIM and DMARC at the recipient.
+    smtp_from_email: str = Field("getcomplianceguard@gmail.com")
     smtp_from_name: str = Field("ComplianceGuard")
     smtp_tls: bool = Field(True)
     smtp_ssl: bool = Field(False)

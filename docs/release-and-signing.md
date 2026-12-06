@@ -23,11 +23,12 @@ Disabled entirely in development (unpackaged) runs.
 
 **Integrity:** every installer published by electron-builder is accompanied by
 `latest.yml` (Windows), `latest-mac.yml`, and `latest-linux.yml` (sha512 +
-size). electron-updater verifies the checksum before installing, and — once
-code signing is configured — the Windows installer's Authenticode signature is
-verified against `publisherName: ComplianceGuard LLC`
-(`verifyUpdateCodeSignature: true`). A signed update that fails verification is
-rejected.
+size). electron-updater verifies the checksum before installing. Once code
+signing is configured, the Windows installer's Authenticode signature is checked
+(`verifyUpdateCodeSignature: true`) and a signed update that fails verification is
+rejected. There is no `win.publisherName` pin in this repo: electron-builder
+rejects a manually set one and takes the publisher from the certificate, so the
+certificate has to be issued to whoever publishes the product.
 
 **Linux:** the AppImage auto-updates on quit exactly like the Windows Setup
 build (electron-updater reads `latest-linux.yml`). The `.deb` installer is a
@@ -155,7 +156,7 @@ Azure Trusted Signing requires the `trusted-signing` Azure extension; see
 ```powershell
 Get-AuthenticodeSignature .\dist\ComplianceGuard-Setup-4.1.0.exe
 # Status: Valid
-# SignerCertificate.Subject: CN=…, O=ComplianceGuard LLC, …
+# SignerCertificate.Subject: CN=<name on the certificate>, O=<organisation, if any>
 ```
 
 ---
