@@ -740,6 +740,8 @@ Contributions are welcome. Before submitting a pull request, please:
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for full guidelines.
 
+Contributors: [Egyan07](https://github.com/Egyan07), [Venkata Narsimha Bharghav Nukala](https://github.com/Venkata-Narsimha-Bharghav-Nukala) (NIST CSF 2.0 evidence table).
+
 ## Roadmap
 
 **Shipped**
