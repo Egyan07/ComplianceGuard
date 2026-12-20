@@ -38,7 +38,8 @@ controls:
     title: Risk Analysis
     description: >-
       Conduct an accurate and thorough assessment of the potential risks and vulnerabilities to the confidentiality,
-      integrity, and availability of ePHI.
+      integrity, and availability of electronic protected health information held by the covered entity or business
+      associate.
     category: '164.308'
     control_objective: Identify and document all reasonably anticipated threats to ePHI.
     implementation_guidance: >-
@@ -54,7 +55,9 @@ controls:
       - system_configs
   - id: 164.308.a.1.ii.B
     title: Risk Management
-    description: Implement security measures sufficient to reduce risks and vulnerabilities to a reasonable and appropriate level.
+    description: >-
+      Implement security measures sufficient to reduce risks and vulnerabilities to a reasonable and appropriate level
+      to comply with § 164.306(a).
     category: '164.308'
     control_objective: Reduce identified risks to ePHI to an acceptable level.
     implementation_guidance: >-
@@ -69,7 +72,7 @@ controls:
     title: Sanction Policy
     description: >-
       Apply appropriate sanctions against workforce members who fail to comply with the security policies and procedures
-      of the covered entity.
+      of the covered entity or business associate.
     category: '164.308'
     control_objective: Deter workforce members from violating security policies.
     implementation_guidance: >-
@@ -99,7 +102,7 @@ controls:
     title: Assigned Security Responsibility
     description: >-
       Identify the security official who is responsible for the development and implementation of the policies and
-      procedures required by this subpart.
+      procedures required by this subpart for the covered entity or business associate.
     category: '164.308'
     control_objective: Ensure accountability for HIPAA security compliance.
     implementation_guidance: >-
@@ -113,8 +116,10 @@ controls:
   - id: 164.308.a.3.i
     title: Workforce Security
     description: >-
-      Implement policies and procedures to ensure that all members of its workforce have appropriate access to ePHI, and
-      to prevent those workforce members who do not have access from obtaining access to ePHI.
+      Implement policies and procedures to ensure that all members of its workforce have appropriate access to
+      electronic protected health information, as provided under paragraph (a)(4) of this section, and to prevent those
+      workforce members who do not have access under paragraph (a)(4) of this section from obtaining access to
+      electronic protected health information.
     category: '164.308'
     control_objective: Ensure workforce access to ePHI is appropriately controlled.
     implementation_guidance: >-
@@ -128,8 +133,8 @@ controls:
   - id: 164.308.a.3.ii.A
     title: Authorization and Supervision
     description: >-
-      Implement procedures for the authorisation and supervision of workforce members who work with ePHI or in locations
-      where it might be accessed.
+      Implement procedures for the authorization and/or supervision of workforce members who work with electronic
+      protected health information or in locations where it might be accessed.
     category: '164.308'
     control_objective: Ensure workforce members are appropriately supervised when handling ePHI.
     implementation_guidance: >-
@@ -140,11 +145,27 @@ controls:
     required_evidence:
       - security_policies
       - user_provisioning
+  - id: 164.308.a.3.ii.B
+    title: Workforce Clearance Procedure
+    description: >-
+      Implement procedures to determine that the access of a workforce member to electronic protected health information
+      is appropriate.
+    category: '164.308'
+    control_objective: Confirm that a workforce member's access to ePHI is appropriate before it is granted.
+    implementation_guidance: >-
+      Screen workforce members before granting ePHI access, for example with background checks or manager sign-off
+      appropriate to the role. Document each clearance decision and keep the records.
+    risk_level: medium
+    specification_type: addressable
+    required_evidence:
+      - policy_document
+      - user_provisioning
   - id: 164.308.a.3.ii.C
     title: Termination Procedures
     description: >-
-      Implement procedures for terminating access to ePHI when the employment of, or other arrangement with, a workforce
-      member ends.
+      Implement procedures for terminating access to electronic protected health information when the employment of, or
+      other arrangement with, a workforce member ends or as required by determinations made as specified in paragraph
+      (a)(3)(ii)(B) of this section.
     category: '164.308'
     control_objective: Prevent former workforce members from accessing ePHI after separation.
     implementation_guidance: >-
@@ -155,9 +176,28 @@ controls:
     required_evidence:
       - security_policies
       - user_provisioning
+  - id: 164.308.a.4.ii.A
+    title: Isolating Health Care Clearinghouse Functions
+    description: >-
+      If a health care clearinghouse is part of a larger organization, the clearinghouse must implement policies and
+      procedures that protect the electronic protected health information of the clearinghouse from unauthorized access
+      by the larger organization.
+    category: '164.308'
+    control_objective: Protect a clearinghouse's ePHI from unauthorized access by the larger organization it belongs to.
+    implementation_guidance: >-
+      Where a health care clearinghouse is part of a larger organization, separate its systems and access from the rest
+      of the organization. Document the policies and procedures that enforce the separation and review them
+      periodically.
+    risk_level: high
+    specification_type: required
+    required_evidence:
+      - policy_document
+      - system_configs
   - id: 164.308.a.4.ii.B
     title: Access Authorization
-    description: Implement policies and procedures for granting access to ePHI.
+    description: >-
+      Implement policies and procedures for granting access to electronic protected health information, for example,
+      through access to a workstation, transaction, program, process, or other mechanism.
     category: '164.308'
     control_objective: Ensure only authorised workforce members can access ePHI.
     implementation_guidance: >-
@@ -171,8 +211,9 @@ controls:
   - id: 164.308.a.4.ii.C
     title: Access Establishment and Modification
     description: >-
-      Implement policies and procedures that establish, document, review, and modify a user's right of access to ePHI
-      systems.
+      Implement policies and procedures that, based upon the covered entity's or the business associate's access
+      authorization policies, establish, document, review, and modify a user's right of access to a workstation,
+      transaction, program, or process.
     category: '164.308'
     control_objective: Maintain accurate and current access rights for all workforce members.
     implementation_guidance: >-
@@ -185,7 +226,7 @@ controls:
       - user_provisioning
   - id: 164.308.a.5.ii.A
     title: Security Reminders
-    description: Periodic security updates to keep workforce members aware of threats and policies.
+    description: Periodic security updates.
     category: '164.308'
     control_objective: Keep workforce members aware of current security threats and policies.
     implementation_guidance: >-
@@ -238,8 +279,9 @@ controls:
   - id: 164.308.a.6.ii
     title: Response and Reporting
     description: >-
-      Identify and respond to suspected or known security incidents; mitigate harmful effects; document security
-      incidents and outcomes.
+      Identify and respond to suspected or known security incidents; mitigate, to the extent practicable, harmful
+      effects of security incidents that are known to the covered entity or business associate; and document security
+      incidents and their outcomes.
     category: '164.308'
     control_objective: Contain and remediate security incidents involving ePHI promptly.
     implementation_guidance: >-
@@ -252,7 +294,9 @@ controls:
       - policy_document
   - id: 164.308.a.7.ii.A
     title: Data Backup Plan
-    description: Establish and implement procedures to create and maintain retrievable exact copies of ePHI.
+    description: >-
+      Establish and implement procedures to create and maintain retrievable exact copies of electronic protected health
+      information.
     category: '164.308'
     control_objective: Ensure ePHI can be recovered following a disaster or system failure.
     implementation_guidance: >-
@@ -265,7 +309,7 @@ controls:
       - policy_document
   - id: 164.308.a.7.ii.B
     title: Disaster Recovery Plan
-    description: Establish and implement procedures to restore any loss of data.
+    description: Establish (and implement as needed) procedures to restore any loss of data.
     category: '164.308'
     control_objective: Restore ePHI systems to normal operations after a disaster.
     implementation_guidance: >-
@@ -279,8 +323,8 @@ controls:
   - id: 164.308.a.7.ii.C
     title: Emergency Mode Operation Plan
     description: >-
-      Establish and implement procedures to enable continuation of critical business processes for protection of ePHI
-      while operating in emergency mode.
+      Establish (and implement as needed) procedures to enable continuation of critical business processes for
+      protection of the security of electronic protected health information while operating in emergency mode.
     category: '164.308'
     control_objective: Maintain protection of ePHI during emergency operations.
     implementation_guidance: >-
@@ -291,9 +335,40 @@ controls:
     required_evidence:
       - audit_reports
       - policy_document
+  - id: 164.308.a.7.ii.D
+    title: Testing and Revision Procedures
+    description: Implement procedures for periodic testing and revision of contingency plans.
+    category: '164.308'
+    control_objective: Make sure contingency plans work and stay current.
+    implementation_guidance: >-
+      Test the contingency plan (data backup, disaster recovery and emergency mode operation) at least annually, record
+      the results, and revise the plan based on the findings.
+    risk_level: high
+    specification_type: addressable
+    required_evidence:
+      - audit_reports
+      - policy_document
+  - id: 164.308.a.7.ii.E
+    title: Applications and Data Criticality Analysis
+    description: Assess the relative criticality of specific applications and data in support of other contingency plan components.
+    category: '164.308'
+    control_objective: Know which applications and data must be restored first.
+    implementation_guidance: >-
+      Inventory the applications and data that handle ePHI, rank their relative criticality, and use the ranking to set
+      recovery priorities for the other contingency plan components. Review the analysis after significant system
+      changes.
+    risk_level: high
+    specification_type: addressable
+    required_evidence:
+      - audit_reports
+      - policy_document
   - id: 164.308.a.8
     title: Evaluation
-    description: Perform a periodic technical and non-technical evaluation based upon the standards implemented under this rule.
+    description: >-
+      Perform a periodic technical and nontechnical evaluation, based initially upon the standards implemented under
+      this rule and, subsequently, in response to environmental or operational changes affecting the security of
+      electronic protected health information, that establishes the extent to which a covered entity's or business
+      associate's security policies and procedures meet the requirements of this subpart.
     category: '164.308'
     control_objective: Ensure security measures continue to protect ePHI as the environment changes.
     implementation_guidance: >-
@@ -307,8 +382,10 @@ controls:
   - id: 164.308.b.1
     title: Business Associate Contracts
     description: >-
-      A covered entity may permit a business associate to create, receive, maintain, or transmit ePHI only if it obtains
-      satisfactory assurances that the BA will appropriately safeguard the information.
+      A covered entity may permit a business associate to create, receive, maintain, or transmit electronic protected
+      health information on the covered entity's behalf only if the covered entity obtains satisfactory assurances, in
+      accordance with § 164.314(a), that the business associate will appropriately safeguard the information. A covered
+      entity is not required to obtain such satisfactory assurances from a business associate that is a subcontractor.
     category: '164.308'
     control_objective: Ensure business associates protect ePHI to the same standard as the covered entity.
     implementation_guidance: >-
@@ -322,8 +399,8 @@ controls:
   - id: 164.310.a.2.i
     title: Contingency Operations
     description: >-
-      Establish and implement procedures that allow facility access in support of restoration of lost data under the
-      disaster recovery plan.
+      Establish (and implement as needed) procedures that allow facility access in support of restoration of lost data
+      under the disaster recovery plan and emergency mode operations plan in the event of an emergency.
     category: '164.310'
     control_objective: Ensure authorised personnel can access facilities during an emergency.
     implementation_guidance: >-
@@ -337,7 +414,7 @@ controls:
   - id: 164.310.a.2.ii
     title: Facility Security Plan
     description: >-
-      Implement policies and procedures to safeguard the facility and the equipment therein from unauthorised physical
+      Implement policies and procedures to safeguard the facility and the equipment therein from unauthorized physical
       access, tampering, and theft.
     category: '164.310'
     control_objective: Prevent unauthorised physical access to facilities where ePHI is stored or processed.
@@ -351,7 +428,9 @@ controls:
       - policy_document
   - id: 164.310.a.2.iii
     title: Access Control and Validation Procedures
-    description: Implement procedures to control and validate a person's access to facilities based on their role or function.
+    description: >-
+      Implement procedures to control and validate a person's access to facilities based on their role or function,
+      including visitor control, and control of access to software programs for testing and revision.
     category: '164.310'
     control_objective: Ensure only authorised individuals access areas where ePHI is processed or stored.
     implementation_guidance: >-
@@ -366,7 +445,7 @@ controls:
     title: Maintenance Records
     description: >-
       Implement policies and procedures to document repairs and modifications to the physical components of a facility
-      related to security.
+      which are related to security (for example, hardware, walls, doors, and locks).
     category: '164.310'
     control_objective: Maintain an audit trail of physical security modifications and repairs.
     implementation_guidance: >-
@@ -380,8 +459,9 @@ controls:
   - id: 164.310.b
     title: Workstation Use
     description: >-
-      Implement policies and procedures that specify the proper functions to be performed and the physical attributes of
-      workstations that can access ePHI.
+      Implement policies and procedures that specify the proper functions to be performed, the manner in which those
+      functions are to be performed, and the physical attributes of the surroundings of a specific workstation or class
+      of workstation that can access electronic protected health information.
     category: '164.310'
     control_objective: Ensure workstations are used appropriately and securely when accessing ePHI.
     implementation_guidance: >-
@@ -394,7 +474,9 @@ controls:
       - policy_document
   - id: 164.310.c
     title: Workstation Security
-    description: Implement physical safeguards for all workstations that access ePHI, to restrict access to authorised users.
+    description: >-
+      Implement physical safeguards for all workstations that access electronic protected health information, to
+      restrict access to authorized users.
     category: '164.310'
     control_objective: Prevent unauthorised physical access to workstations that process ePHI.
     implementation_guidance: >-
@@ -408,8 +490,8 @@ controls:
   - id: 164.310.d.2.i
     title: Disposal
     description: >-
-      Implement policies and procedures to address the final disposition of ePHI and the hardware or electronic media on
-      which it is stored.
+      Implement policies and procedures to address the final disposition of electronic protected health information,
+      and/or the hardware or electronic media on which it is stored.
     category: '164.310'
     control_objective: Prevent ePHI from being recovered after disposal of electronic media.
     implementation_guidance: >-
@@ -422,7 +504,9 @@ controls:
       - policy_document
   - id: 164.310.d.2.ii
     title: Media Re-use
-    description: Implement procedures for removal of ePHI from electronic media before the media are made available for re-use.
+    description: >-
+      Implement procedures for removal of electronic protected health information from electronic media before the media
+      are made available for re-use.
     category: '164.310'
     control_objective: Ensure ePHI cannot be recovered from reused electronic media.
     implementation_guidance: >-
@@ -435,7 +519,7 @@ controls:
       - policy_document
   - id: 164.310.d.2.iii
     title: Accountability
-    description: Maintain a record of the movements of hardware and electronic media and any person responsible.
+    description: Maintain a record of the movements of hardware and electronic media and any person responsible therefore.
     category: '164.310'
     control_objective: Track the location and custody of all electronic media containing ePHI.
     implementation_guidance: >-
@@ -448,7 +532,9 @@ controls:
       - policy_document
   - id: 164.310.d.2.iv
     title: Data Backup and Storage
-    description: Create a retrievable, exact copy of ePHI, when needed, before movement of equipment.
+    description: >-
+      Create a retrievable, exact copy of electronic protected health information, when needed, before movement of
+      equipment.
     category: '164.310'
     control_objective: Prevent data loss when moving equipment containing ePHI.
     implementation_guidance: >-
@@ -474,7 +560,9 @@ controls:
       - user_provisioning
   - id: 164.312.a.2.ii
     title: Emergency Access Procedure
-    description: Establish and implement as needed procedures for obtaining necessary ePHI during an emergency.
+    description: >-
+      Establish (and implement as needed) procedures for obtaining necessary electronic protected health information
+      during an emergency.
     category: '164.312'
     control_objective: Ensure authorised personnel can access ePHI when normal access controls are unavailable.
     implementation_guidance: >-
@@ -500,7 +588,7 @@ controls:
       - user_provisioning
   - id: 164.312.a.2.iv
     title: Encryption and Decryption
-    description: Implement a mechanism to encrypt and decrypt ePHI.
+    description: Implement a mechanism to encrypt and decrypt electronic protected health information.
     category: '164.312'
     control_objective: Protect ePHI confidentiality in storage.
     implementation_guidance: >-
@@ -515,7 +603,7 @@ controls:
     title: Audit Controls
     description: >-
       Implement hardware, software, and/or procedural mechanisms that record and examine activity in information systems
-      that contain or use ePHI.
+      that contain or use electronic protected health information.
     category: '164.312'
     control_objective: Provide a record of all ePHI access and activity for investigation and compliance purposes.
     implementation_guidance: >-
@@ -529,8 +617,8 @@ controls:
   - id: 164.312.c.2
     title: Mechanism to Authenticate ePHI
     description: >-
-      Implement electronic mechanisms to corroborate that ePHI has not been altered or destroyed in an unauthorised
-      manner.
+      Implement electronic mechanisms to corroborate that electronic protected health information has not been altered
+      or destroyed in an unauthorized manner.
     category: '164.312'
     control_objective: Detect unauthorised modification or destruction of ePHI.
     implementation_guidance: >-
@@ -543,7 +631,9 @@ controls:
       - system_configs
   - id: 164.312.d
     title: Person or Entity Authentication
-    description: Implement procedures to verify that a person or entity seeking access to ePHI is the one claimed.
+    description: >-
+      Implement procedures to verify that a person or entity seeking access to electronic protected health information
+      is the one claimed.
     category: '164.312'
     control_objective: Ensure only authenticated and authorised individuals access ePHI.
     implementation_guidance: >-
@@ -557,8 +647,8 @@ controls:
   - id: 164.312.e.2.i
     title: Integrity Controls
     description: >-
-      Implement security measures to ensure that electronically transmitted ePHI is not improperly modified without
-      detection.
+      Implement security measures to ensure that electronically transmitted electronic protected health information is
+      not improperly modified without detection until disposed of.
     category: '164.312'
     control_objective: Detect unauthorised modification of ePHI in transit.
     implementation_guidance: >-
@@ -571,7 +661,7 @@ controls:
       - network_configs
   - id: 164.312.e.2.ii
     title: Encryption of ePHI in Transit
-    description: Implement a mechanism to encrypt ePHI whenever deemed appropriate.
+    description: Implement a mechanism to encrypt electronic protected health information whenever deemed appropriate.
     category: '164.312'
     control_objective: Protect ePHI confidentiality during transmission over open networks.
     implementation_guidance: >-
@@ -585,8 +675,8 @@ controls:
   - id: 164.314.a.1
     title: Business Associate Contracts — Organizational Requirements
     description: >-
-      A covered entity is not in compliance if it knew of a material breach or violation of the business associate's
-      obligation and did not take action.
+      The contract or other arrangement required by § 164.308(b)(3) must meet the requirements of paragraph (a)(2)(i),
+      (a)(2)(ii), or (a)(2)(iii) of this section, as applicable.
     category: '164.314'
     control_objective: Ensure covered entities take action when business associates fail to safeguard ePHI.
     implementation_guidance: >-
@@ -600,8 +690,11 @@ controls:
   - id: 164.314.b.1
     title: Requirements for Group Health Plans
     description: >-
-      A group health plan must ensure that its plan documents provide that the plan sponsor will reasonably and
-      appropriately safeguard ePHI.
+      Except when the only electronic protected health information disclosed to a plan sponsor is disclosed pursuant to
+      § 164.504(f)(1)(ii) or (iii), or as authorized under § 164.508, a group health plan must ensure that its plan
+      documents provide that the plan sponsor will reasonably and appropriately safeguard electronic protected health
+      information created, received, maintained, or transmitted to or by the plan sponsor on behalf of the group health
+      plan.
     category: '164.314'
     control_objective: Ensure plan sponsors implement appropriate safeguards for ePHI received from group health plans.
     implementation_guidance: >-
@@ -616,7 +709,11 @@ controls:
     title: Policies and Procedures
     description: >-
       Implement reasonable and appropriate policies and procedures to comply with the standards, implementation
-      specifications, or other requirements of this subpart.
+      specifications, or other requirements of this subpart, taking into account those factors specified in §
+      164.306(b)(2)(i), (ii), (iii), and (iv). This standard is not to be construed to permit or excuse an action that
+      violates any other standard, implementation specification, or other requirements of this subpart. A covered entity
+      or business associate may change its policies and procedures at any time, provided that the changes are documented
+      and are implemented in accordance with this subpart.
     category: '164.316'
     control_objective: Provide a documented foundation for all HIPAA security compliance activities.
     implementation_guidance: >-
@@ -629,7 +726,10 @@ controls:
       - policy_document
   - id: 164.316.b.1
     title: Documentation
-    description: Maintain the policies and procedures implemented to comply with this subpart in written form.
+    description: >-
+      Maintain the policies and procedures implemented to comply with this subpart in written (which may be electronic)
+      form; and if an action, activity or assessment is required by this subpart to be documented, maintain a written
+      (which may be electronic) record of the action, activity, or assessment.
     category: '164.316'
     control_objective: Ensure all HIPAA security activities are documented and auditable.
     implementation_guidance: >-
@@ -643,8 +743,8 @@ controls:
   - id: 164.316.b.2.i
     title: Time Limit
     description: >-
-      Retain the documentation required by this subpart for 6 years from the date of its creation or the date when it
-      last was in effect, whichever is later.
+      Retain the documentation required by paragraph (b)(1) of this section for 6 years from the date of its creation or
+      the date when it last was in effect, whichever is later.
     category: '164.316'
     control_objective: Ensure HIPAA documentation is retained for the required period.
     implementation_guidance: >-
@@ -674,7 +774,7 @@ controls:
     title: Updates
     description: >-
       Review documentation periodically, and update as needed, in response to environmental or operational changes
-      affecting the security of ePHI.
+      affecting the security of the electronic protected health information.
     category: '164.316'
     control_objective: Keep HIPAA documentation current and accurate.
     implementation_guidance: >-
