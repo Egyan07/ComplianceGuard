@@ -29,7 +29,7 @@ const FrameworksSection: React.FC = () => (
         <ListItem>
           <ListItemText
             primary="HIPAA"
-            secondary="Health information privacy and security — 47 safeguards across 45 CFR Part 164"
+            secondary="Health information privacy and security — 51 safeguards across 45 CFR Part 164"
           />
           <Chip label="Active" size="small" color="success" />
         </ListItem>
