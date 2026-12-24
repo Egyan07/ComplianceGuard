@@ -2,6 +2,8 @@
 
 Generated 2026-11-09 from `C:\My Projects\Projects\complianceguard` at 4.2.4. Every number below was
 computed from the framework files and the shared vocabulary, not copied from a post.
+Snapshot of the 4.2.4 framework files from before the HIPAA audit: HIPAA now has 51 controls, this
+bundle stays at 47.
 
 ## Counts
 

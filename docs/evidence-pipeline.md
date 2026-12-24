@@ -29,21 +29,21 @@ Manual upload (UI)           ─┘   (13 canonical types)                per co
 | Evidence Type | Producers | SOC 2 controls | ISO 27001 controls | HIPAA controls | GDPR controls | Manual/Automatic |
 |---|---|---|---|---|---|---|
 | access_logs | manual | 2 | 0 | 0 | 2 | Manual only |
-| audit_reports | manual | 33 | 18 | 27 | 14 | Manual only |
+| audit_reports | manual | 33 | 18 | 29 | 14 | Manual only |
 | backup_logs | manual | 4 | 3 | 0 | 1 | Manual only |
 | encryption_policies | manual (+ AWS via `s3_encryption` alias) | 1 | 2 | 2 | 2 | Manual; AWS alias auto |
 | event_logs | windows/macos/linux/aws collector, manual | 11 | 4 | 2 | 4 | Automatic + manual |
 | firewall_configs | windows/macos/linux collector, manual | 2 | 3 | 0 | 1 | Automatic + manual |
 | incident_reports | manual | 2 | 3 | 1 | 2 | Manual only |
 | network_configs | windows/macos/linux collector, manual | 3 | 3 | 2 | 1 | Automatic + manual |
-| policy_document | manual | 33 | 24 | 26 | 26 | Manual only |
+| policy_document | manual | 33 | 24 | 30 | 26 | Manual only |
 | security_policies | windows/macos/linux collector, manual | 2 | 9 | 13 | 13 | Automatic + manual |
-| system_configs | windows/macos/linux collector, manual | 11 | 15 | 8 | 9 | Automatic + manual |
+| system_configs | windows/macos/linux collector, manual | 11 | 15 | 9 | 9 | Automatic + manual |
 | training_records | manual | 4 | 1 | 4 | 0 | Manual only |
-| user_provisioning | windows/macos/linux collector (+ AWS via `iam_policy` alias), manual | 3 | 10 | 10 | 3 | Automatic + manual |
+| user_provisioning | windows/macos/linux collector (+ AWS via `iam_policy` alias), manual | 3 | 10 | 11 | 3 | Automatic + manual |
 
 Counts = number of controls in that framework whose `required_evidence` lists
-the type. Verified against the canonical YAMLs (control counts 54/47/47/38).
+the type. Verified against the canonical YAMLs (control counts 54/47/51/38).
 
 ## Reachability
 
@@ -69,7 +69,7 @@ is low across all frameworks — many controls **require manual evidence**:
 |---|---:|---:|---|
 | SOC 2 | 54 | 31 | policy/audit-heavy trust criteria |
 | ISO 27001 | 47 | 16 | Annex A policy/process controls |
-| HIPAA | 47 | 23 | policies + procedures (164.308/310) |
+| HIPAA | 51 | 25 | policies + procedures (164.308/310) |
 | GDPR | 38 | 14 | documentation/DPIAs/notifications |
 
 This is **expected** under the canonical coverage model: a control with no
