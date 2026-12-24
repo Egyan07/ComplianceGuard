@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **HIPAA Security Rule table audited against 45 CFR Part 164 Subpart C** — all 51
+  descriptions now match the regulation's exact text, the four missing implementation
+  specifications are added (47 to 51), and a golden test pins all 51 IDs,
+  descriptions and specification types. The Settings card and docs read 51.
+- HIPAA Security Rule evidence table audit by [Venkata Narsimha Bharghav Nukala](https://github.com/Venkata-Narsimha-Bharghav-Nukala).
+
 ## [4.3.2] — 2026-11-26
 
 ### Added
