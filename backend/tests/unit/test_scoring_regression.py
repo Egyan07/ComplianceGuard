@@ -26,7 +26,7 @@ ENGINE = get_canonical_engine()
 FRAMEWORK_CONTROL_COUNTS = {
     "soc2": 43,  # real 2017 TSC: 33 CC + A1.1-A1.3 + C1.1-C1.2 + PI1.1-PI1.5
     "iso27001": 93,  # ISO/IEC 27001:2022 complete Annex A (A.5-A.8)
-    "hipaa": 47,
+    "hipaa": 51,
     "gdpr": 38,
 }
 

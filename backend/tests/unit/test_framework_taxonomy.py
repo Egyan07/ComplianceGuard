@@ -503,3 +503,426 @@ class TestNistGoldenTaxonomy:
 
     def test_total_count(self):
         assert len(_load_nist()["controls"]) == 106  # Govern 31 + Identify 21 + Protect 22 + Detect 11 + Respond 13 + Recover 8
+
+
+# ---------------------------------------------------------------------------
+# HIPAA Security Rule (45 CFR Part 164, Subpart C)
+#
+# Frozen from the eCFR text of Subpart C (sections 164.308, 164.310, 164.312,
+# 164.314, 164.316). Deliberately hardcoded, NOT derived from
+# hipaa_controls.yaml: a test that reads its expectations from the file it is
+# checking agrees with itself and proves nothing.
+#
+# Each entry is  row id -> (specification_type, description).  Descriptions are
+# the regulation's own words, American spelling, with "electronic protected
+# health information" written out (no "ePHI" abbreviation). Rows for a
+# *standard* carry "required" (a standard is mandatory; only implementation
+# specifications carry the (Required)/(Addressable) label). Rows for an
+# implementation specification carry the label from the section text.
+# 164.316.b.1 joins paragraphs (b)(1)(i) and (ii) into one description; the
+# second paragraph's "If" is lowercased only because it now follows "; and".
+# ---------------------------------------------------------------------------
+EXPECTED_HIPAA = {
+    # standard
+    "164.308.a.1": (
+        "required",
+        "Implement policies and procedures to prevent, detect, contain, and correct security "
+        "violations.",
+    ),
+    # Required spec
+    "164.308.a.1.ii.A": (
+        "required",
+        "Conduct an accurate and thorough assessment of the potential risks and "
+        "vulnerabilities to the confidentiality, integrity, and availability of electronic "
+        "protected health information held by the covered entity or business associate.",
+    ),
+    # Required spec
+    "164.308.a.1.ii.B": (
+        "required",
+        "Implement security measures sufficient to reduce risks and vulnerabilities to a "
+        "reasonable and appropriate level to comply with § 164.306(a).",
+    ),
+    # Required spec
+    "164.308.a.1.ii.C": (
+        "required",
+        "Apply appropriate sanctions against workforce members who fail to comply with the "
+        "security policies and procedures of the covered entity or business associate.",
+    ),
+    # Required spec
+    "164.308.a.1.ii.D": (
+        "required",
+        "Implement procedures to regularly review records of information system activity, "
+        "such as audit logs, access reports, and security incident tracking reports.",
+    ),
+    # standard
+    "164.308.a.2": (
+        "required",
+        "Identify the security official who is responsible for the development and "
+        "implementation of the policies and procedures required by this subpart for the "
+        "covered entity or business associate.",
+    ),
+    # standard
+    "164.308.a.3.i": (
+        "required",
+        "Implement policies and procedures to ensure that all members of its workforce have "
+        "appropriate access to electronic protected health information, as provided under "
+        "paragraph (a)(4) of this section, and to prevent those workforce members who do not "
+        "have access under paragraph (a)(4) of this section from obtaining access to "
+        "electronic protected health information.",
+    ),
+    # Addressable spec
+    "164.308.a.3.ii.A": (
+        "addressable",
+        "Implement procedures for the authorization and/or supervision of workforce members "
+        "who work with electronic protected health information or in locations where it might"
+        " be accessed.",
+    ),
+    # Addressable spec
+    "164.308.a.3.ii.B": (
+        "addressable",
+        "Implement procedures to determine that the access of a workforce member to "
+        "electronic protected health information is appropriate.",
+    ),
+    # Addressable spec
+    "164.308.a.3.ii.C": (
+        "addressable",
+        "Implement procedures for terminating access to electronic protected health "
+        "information when the employment of, or other arrangement with, a workforce member "
+        "ends or as required by determinations made as specified in paragraph (a)(3)(ii)(B) "
+        "of this section.",
+    ),
+    # Required spec
+    "164.308.a.4.ii.A": (
+        "required",
+        "If a health care clearinghouse is part of a larger organization, the clearinghouse "
+        "must implement policies and procedures that protect the electronic protected health "
+        "information of the clearinghouse from unauthorized access by the larger "
+        "organization.",
+    ),
+    # Addressable spec
+    "164.308.a.4.ii.B": (
+        "addressable",
+        "Implement policies and procedures for granting access to electronic protected health"
+        " information, for example, through access to a workstation, transaction, program, "
+        "process, or other mechanism.",
+    ),
+    # Addressable spec
+    "164.308.a.4.ii.C": (
+        "addressable",
+        "Implement policies and procedures that, based upon the covered entity's or the "
+        "business associate's access authorization policies, establish, document, review, and"
+        " modify a user's right of access to a workstation, transaction, program, or process.",
+    ),
+    # Addressable spec
+    "164.308.a.5.ii.A": (
+        "addressable",
+        "Periodic security updates.",
+    ),
+    # Addressable spec
+    "164.308.a.5.ii.B": (
+        "addressable",
+        "Procedures for guarding against, detecting, and reporting malicious software.",
+    ),
+    # Addressable spec
+    "164.308.a.5.ii.C": (
+        "addressable",
+        "Procedures for monitoring log-in attempts and reporting discrepancies.",
+    ),
+    # Addressable spec
+    "164.308.a.5.ii.D": (
+        "addressable",
+        "Procedures for creating, changing, and safeguarding passwords.",
+    ),
+    # Required spec
+    "164.308.a.6.ii": (
+        "required",
+        "Identify and respond to suspected or known security incidents; mitigate, to the "
+        "extent practicable, harmful effects of security incidents that are known to the "
+        "covered entity or business associate; and document security incidents and their "
+        "outcomes.",
+    ),
+    # Required spec
+    "164.308.a.7.ii.A": (
+        "required",
+        "Establish and implement procedures to create and maintain retrievable exact copies "
+        "of electronic protected health information.",
+    ),
+    # Required spec
+    "164.308.a.7.ii.B": (
+        "required",
+        "Establish (and implement as needed) procedures to restore any loss of data.",
+    ),
+    # Required spec
+    "164.308.a.7.ii.C": (
+        "required",
+        "Establish (and implement as needed) procedures to enable continuation of critical "
+        "business processes for protection of the security of electronic protected health "
+        "information while operating in emergency mode.",
+    ),
+    # Addressable spec
+    "164.308.a.7.ii.D": (
+        "addressable",
+        "Implement procedures for periodic testing and revision of contingency plans.",
+    ),
+    # Addressable spec
+    "164.308.a.7.ii.E": (
+        "addressable",
+        "Assess the relative criticality of specific applications and data in support of "
+        "other contingency plan components.",
+    ),
+    # standard
+    "164.308.a.8": (
+        "required",
+        "Perform a periodic technical and nontechnical evaluation, based initially upon the "
+        "standards implemented under this rule and, subsequently, in response to "
+        "environmental or operational changes affecting the security of electronic protected "
+        "health information, that establishes the extent to which a covered entity's or "
+        "business associate's security policies and procedures meet the requirements of this "
+        "subpart.",
+    ),
+    # standard
+    "164.308.b.1": (
+        "required",
+        "A covered entity may permit a business associate to create, receive, maintain, or "
+        "transmit electronic protected health information on the covered entity's behalf only"
+        " if the covered entity obtains satisfactory assurances, in accordance with § "
+        "164.314(a), that the business associate will appropriately safeguard the "
+        "information. A covered entity is not required to obtain such satisfactory assurances"
+        " from a business associate that is a subcontractor.",
+    ),
+    # Addressable spec
+    "164.310.a.2.i": (
+        "addressable",
+        "Establish (and implement as needed) procedures that allow facility access in support"
+        " of restoration of lost data under the disaster recovery plan and emergency mode "
+        "operations plan in the event of an emergency.",
+    ),
+    # Addressable spec
+    "164.310.a.2.ii": (
+        "addressable",
+        "Implement policies and procedures to safeguard the facility and the equipment "
+        "therein from unauthorized physical access, tampering, and theft.",
+    ),
+    # Addressable spec
+    "164.310.a.2.iii": (
+        "addressable",
+        "Implement procedures to control and validate a person's access to facilities based "
+        "on their role or function, including visitor control, and control of access to "
+        "software programs for testing and revision.",
+    ),
+    # Addressable spec
+    "164.310.a.2.iv": (
+        "addressable",
+        "Implement policies and procedures to document repairs and modifications to the "
+        "physical components of a facility which are related to security (for example, "
+        "hardware, walls, doors, and locks).",
+    ),
+    # standard
+    "164.310.b": (
+        "required",
+        "Implement policies and procedures that specify the proper functions to be performed,"
+        " the manner in which those functions are to be performed, and the physical "
+        "attributes of the surroundings of a specific workstation or class of workstation "
+        "that can access electronic protected health information.",
+    ),
+    # standard
+    "164.310.c": (
+        "required",
+        "Implement physical safeguards for all workstations that access electronic protected "
+        "health information, to restrict access to authorized users.",
+    ),
+    # Required spec
+    "164.310.d.2.i": (
+        "required",
+        "Implement policies and procedures to address the final disposition of electronic "
+        "protected health information, and/or the hardware or electronic media on which it is"
+        " stored.",
+    ),
+    # Required spec
+    "164.310.d.2.ii": (
+        "required",
+        "Implement procedures for removal of electronic protected health information from "
+        "electronic media before the media are made available for re-use.",
+    ),
+    # Addressable spec
+    "164.310.d.2.iii": (
+        "addressable",
+        "Maintain a record of the movements of hardware and electronic media and any person "
+        "responsible therefore.",
+    ),
+    # Addressable spec
+    "164.310.d.2.iv": (
+        "addressable",
+        "Create a retrievable, exact copy of electronic protected health information, when "
+        "needed, before movement of equipment.",
+    ),
+    # Required spec
+    "164.312.a.2.i": (
+        "required",
+        "Assign a unique name and/or number for identifying and tracking user identity.",
+    ),
+    # Required spec
+    "164.312.a.2.ii": (
+        "required",
+        "Establish (and implement as needed) procedures for obtaining necessary electronic "
+        "protected health information during an emergency.",
+    ),
+    # Addressable spec
+    "164.312.a.2.iii": (
+        "addressable",
+        "Implement electronic procedures that terminate an electronic session after a "
+        "predetermined time of inactivity.",
+    ),
+    # Addressable spec
+    "164.312.a.2.iv": (
+        "addressable",
+        "Implement a mechanism to encrypt and decrypt electronic protected health "
+        "information.",
+    ),
+    # standard
+    "164.312.b": (
+        "required",
+        "Implement hardware, software, and/or procedural mechanisms that record and examine "
+        "activity in information systems that contain or use electronic protected health "
+        "information.",
+    ),
+    # Addressable spec
+    "164.312.c.2": (
+        "addressable",
+        "Implement electronic mechanisms to corroborate that electronic protected health "
+        "information has not been altered or destroyed in an unauthorized manner.",
+    ),
+    # standard
+    "164.312.d": (
+        "required",
+        "Implement procedures to verify that a person or entity seeking access to electronic "
+        "protected health information is the one claimed.",
+    ),
+    # Addressable spec
+    "164.312.e.2.i": (
+        "addressable",
+        "Implement security measures to ensure that electronically transmitted electronic "
+        "protected health information is not improperly modified without detection until "
+        "disposed of.",
+    ),
+    # Addressable spec
+    "164.312.e.2.ii": (
+        "addressable",
+        "Implement a mechanism to encrypt electronic protected health information whenever "
+        "deemed appropriate.",
+    ),
+    # standard
+    "164.314.a.1": (
+        "required",
+        "The contract or other arrangement required by § 164.308(b)(3) must meet the "
+        "requirements of paragraph (a)(2)(i), (a)(2)(ii), or (a)(2)(iii) of this section, as "
+        "applicable.",
+    ),
+    # standard
+    "164.314.b.1": (
+        "required",
+        "Except when the only electronic protected health information disclosed to a plan "
+        "sponsor is disclosed pursuant to § 164.504(f)(1)(ii) or (iii), or as authorized "
+        "under § 164.508, a group health plan must ensure that its plan documents provide "
+        "that the plan sponsor will reasonably and appropriately safeguard electronic "
+        "protected health information created, received, maintained, or transmitted to or by "
+        "the plan sponsor on behalf of the group health plan.",
+    ),
+    # standard
+    "164.316.a": (
+        "required",
+        "Implement reasonable and appropriate policies and procedures to comply with the "
+        "standards, implementation specifications, or other requirements of this subpart, "
+        "taking into account those factors specified in § 164.306(b)(2)(i), (ii), (iii), and "
+        "(iv). This standard is not to be construed to permit or excuse an action that "
+        "violates any other standard, implementation specification, or other requirements of "
+        "this subpart. A covered entity or business associate may change its policies and "
+        "procedures at any time, provided that the changes are documented and are implemented"
+        " in accordance with this subpart.",
+    ),
+    # standard
+    "164.316.b.1": (
+        "required",
+        "Maintain the policies and procedures implemented to comply with this subpart in "
+        "written (which may be electronic) form; and if an action, activity or assessment is "
+        "required by this subpart to be documented, maintain a written (which may be "
+        "electronic) record of the action, activity, or assessment.",
+    ),
+    # Required spec
+    "164.316.b.2.i": (
+        "required",
+        "Retain the documentation required by paragraph (b)(1) of this section for 6 years "
+        "from the date of its creation or the date when it last was in effect, whichever is "
+        "later.",
+    ),
+    # Required spec
+    "164.316.b.2.ii": (
+        "required",
+        "Make documentation available to those persons responsible for implementing the "
+        "procedures to which the documentation pertains.",
+    ),
+    # Required spec
+    "164.316.b.2.iii": (
+        "required",
+        "Review documentation periodically, and update as needed, in response to "
+        "environmental or operational changes affecting the security of the electronic "
+        "protected health information.",
+    ),
+}
+
+
+class TestHipaaGoldenTaxonomy:
+    """Golden HIPAA Security Rule table: 51 rows, exact IDs, exact regulation text.
+
+    Fix on failure: the canonical definition is
+    shared/frameworks/hipaa_controls.yaml. If a row drifted from the
+    regulation, correct the row; do not loosen these assertions.
+    """
+
+    def _rows(self):
+        return {c["id"]: c for c in _load_yaml("hipaa_controls.yaml")["controls"]}
+
+    def test_exact_ids(self):
+        """Nothing missing, nothing extra, nothing fabricated."""
+        actual = set(self._rows())
+        expected = set(EXPECTED_HIPAA)
+        assert actual == expected, (
+            f"missing: {sorted(expected - actual)}; unexpected: {sorted(actual - expected)}"
+        )
+
+    def test_no_duplicate_ids(self):
+        ids = [c["id"] for c in _load_yaml("hipaa_controls.yaml")["controls"]]
+        assert len(ids) == len(set(ids))
+
+    def test_total_count(self):
+        assert len(_load_yaml("hipaa_controls.yaml")["controls"]) == 51
+
+    def test_descriptions_are_the_regulation_text(self):
+        rows = self._rows()
+        drifted = [
+            rid for rid, (_, text) in EXPECTED_HIPAA.items()
+            if rid in rows and rows[rid]["description"] != text
+        ]
+        assert not drifted, f"description differs from 45 CFR 164 Subpart C: {drifted}"
+
+    def test_specification_types(self):
+        rows = self._rows()
+        wrong = {
+            rid: (rows[rid]["specification_type"], spec)
+            for rid, (spec, _) in EXPECTED_HIPAA.items()
+            if rid in rows and rows[rid]["specification_type"] != spec
+        }
+        assert not wrong, f"specification_type (actual, expected): {wrong}"
+
+    def test_required_and_addressable_counts(self):
+        """Independent cross-check of the golden table itself: 29 required, 22 addressable."""
+        types = [c["specification_type"] for c in _load_yaml("hipaa_controls.yaml")["controls"]]
+        assert types.count("required") == 29
+        assert types.count("addressable") == 22
+        assert len(types) == 51
+
+    def test_descriptions_carry_no_abbreviation_or_curly_quotes(self):
+        for rid, c in self._rows().items():
+            desc = c["description"]
+            assert "ePHI" not in desc, f"{rid} abbreviates ePHI in the description"
+            assert not any(ch in desc for ch in "\u2018\u2019\u201c\u201d"), f"{rid} has curly quotes"

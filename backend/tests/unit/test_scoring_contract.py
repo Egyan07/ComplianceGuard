@@ -26,7 +26,7 @@ ENGINE = get_canonical_engine()
 FRAMEWORK_CONTROL_COUNTS = {
     "soc2": 43,
     "iso27001": 47,
-    "hipaa": 47,
+    "hipaa": 51,
     "gdpr": 38,
 }
 
